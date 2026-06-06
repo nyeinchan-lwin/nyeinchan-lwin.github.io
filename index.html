@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nyein Chan Lwin — Software Engineer</title>
+<meta name="description" content="Full-stack software engineer based in Tokyo. Java, Spring, React, TypeScript, Ruby on Rails, Node.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0d0f14; --ink-2:#13161d; --panel:#171b24; --line:#262c38;
+    --txt:#e7e9ef; --muted:#9aa3b2; --faint:#5b6472;
+    --accent:#f0b54b; --accent-2:#ffd07a; --green:#6ad1a0;
+    --disp:"Bricolage Grotesque", sans-serif;
+    --body:"IBM Plex Sans","Noto Sans JP",sans-serif;
+    --mono:"IBM Plex Mono",monospace;
+  }
+  :lang(ja){ --body:"Noto Sans JP","IBM Plex Sans",sans-serif; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink); color:var(--txt); font-family:var(--body);
+    line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    background-image:
+      linear-gradient(var(--line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:46px 46px;
+    background-position:center;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:radial-gradient(ellipse 80% 60% at 70% -10%,rgba(240,181,75,.10),transparent 60%),
+               radial-gradient(ellipse 60% 50% at 0% 100%,rgba(106,209,160,.06),transparent 55%),
+               linear-gradient(180deg,rgba(13,15,20,.4),rgba(13,15,20,.92));
+  }
+  .wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* ---- top bar ---- */
+  .topbar{position:sticky;top:0;z-index:30;backdrop-filter:blur(10px);
+    background:rgba(13,15,20,.72);border-bottom:1px solid var(--line)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--muted)}
+  .brand b{color:var(--accent)}
+  .nav{display:flex;gap:22px;align-items:center}
+  .nav a{color:var(--muted);text-decoration:none;font-size:13.5px;transition:color .2s}
+  .nav a:hover{color:var(--txt)}
+  .langtog{font-family:var(--mono);font-size:12px;border:1px solid var(--line);
+    background:var(--panel);color:var(--txt);border-radius:999px;padding:6px 12px;cursor:pointer;
+    transition:border-color .2s,color .2s}
+  .langtog:hover{border-color:var(--accent);color:var(--accent)}
+  @media(max-width:680px){.nav a:not(.langtog){display:none}}
+
+  /* ---- hero ---- */
+  .hero{padding:88px 0 64px;position:relative}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--accent)}
+  .hero h1{font-family:var(--disp);font-weight:800;line-height:.98;
+    font-size:clamp(46px,9vw,92px);letter-spacing:-.02em;margin-bottom:18px}
+  .hero h1 .jp{font-size:.42em;display:block;color:var(--muted);font-weight:500;letter-spacing:0;margin-top:8px}
+  .hero .role{font-size:clamp(18px,2.6vw,23px);color:var(--txt);font-weight:500;max-width:640px}
+  .hero .role .hl{color:var(--accent)}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .chip{font-family:var(--mono);font-size:12.5px;color:var(--muted);
+    border:1px solid var(--line);background:rgba(23,27,36,.6);border-radius:8px;padding:7px 12px;
+    display:flex;align-items:center;gap:7px}
+  .chip b{color:var(--txt);font-weight:500}
+  .links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{font-family:var(--mono);font-size:13px;text-decoration:none;border-radius:10px;padding:11px 18px;
+    display:inline-flex;align-items:center;gap:8px;transition:transform .15s,background .2s,border-color .2s}
+  .btn.primary{background:var(--accent);color:#1a1206;font-weight:500}
+  .btn.primary:hover{background:var(--accent-2);transform:translateY(-2px)}
+  .btn.ghost{border:1px solid var(--line);color:var(--txt);background:var(--panel)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+
+  /* ---- section frame ---- */
+  section{padding:60px 0;position:relative}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:38px;flex-wrap:wrap}
+  .sec-num{font-family:var(--mono);font-size:13px;color:var(--accent)}
+  .sec-title{font-family:var(--disp);font-weight:700;font-size:clamp(26px,4vw,38px);letter-spacing:-.01em}
+  .sec-line{flex:1;height:1px;background:var(--line);min-width:30px;align-self:center}
+
+  /* ---- about ---- */
+  .about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}
+  @media(max-width:760px){.about-grid{grid-template-columns:1fr}}
+  .lead{font-size:18px;color:#cfd4de;line-height:1.7}
+  .lead .hl{color:var(--accent)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .card h3{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--faint);margin-bottom:16px}
+  .strength{display:flex;gap:11px;align-items:flex-start;margin-bottom:13px;font-size:14.5px;color:#d3d8e1}
+  .strength:last-child{margin-bottom:0}
+  .strength span{color:var(--green);font-family:var(--mono);font-size:12px;margin-top:2px}
+
+  /* ---- skills ---- */
+  .skill-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 40px}
+  @media(max-width:680px){.skill-cols{grid-template-columns:1fr}}
+  .skill-group h4{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:16px}
+  .srow{margin-bottom:14px}
+  .srow .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+  .srow .nm{font-size:14.5px;color:#dfe3ea}
+  .srow .yr{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+  .bar{height:6px;background:var(--ink-2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    border-radius:99px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+
+  /* ---- timeline ---- */
+  .tl{position:relative;padding-left:30px}
+  .tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(180deg,var(--accent),var(--line) 70%)}
+  .item{position:relative;margin-bottom:26px}
+  .item::before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;
+    background:var(--ink);border:2px solid var(--accent)}
+  .item .when{font-family:var(--mono);font-size:12px;color:var(--accent);margin-bottom:4px}
+  .item h3{font-family:var(--disp);font-weight:600;font-size:18.5px;margin-bottom:6px;letter-spacing:-.01em}
+  .item p{font-size:14px;color:var(--muted);margin-bottom:10px;max-width:680px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-family:var(--mono);font-size:11px;color:#c8ceda;background:var(--ink-2);
+    border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+  .role-b{font-family:var(--mono);font-size:11px;color:var(--faint);margin-left:8px}
+
+  /* ---- goal ---- */
+  .goal{background:linear-gradient(135deg,rgba(240,181,75,.08),rgba(23,27,36,.6));
+    border:1px solid var(--line);border-radius:20px;padding:40px;position:relative;overflow:hidden}
+  .goal::after{content:"→";position:absolute;right:24px;bottom:8px;font-size:130px;color:rgba(240,181,75,.07);
+    font-family:var(--disp);line-height:1}
+  .goal .q{font-family:var(--disp);font-weight:600;font-size:clamp(20px,3vw,28px);line-height:1.35;
+    letter-spacing:-.01em;max-width:760px}
+  .goal .q .hl{color:var(--accent)}
+
+  /* ---- footer ---- */
+  footer{border-top:1px solid var(--line);padding:48px 0 60px;margin-top:40px}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+  .foot .ft-links{display:flex;gap:16px}
+  .foot a{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:13px;transition:color .2s}
+  .foot a:hover{color:var(--accent)}
+  .copy{font-family:var(--mono);font-size:12px;color:var(--faint)}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">NCL<b>.</b>dev</div>
+    <nav class="nav">
+      <a href="#about" data-i="nav_about">About</a>
+      <a href="#skills" data-i="nav_skills">Skills</a>
+      <a href="#work" data-i="nav_work">Experience</a>
+      <a href="#contact" data-i="nav_contact">Contact</a>
+      <button class="langtog" id="langtog">日本語</button>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow" data-i="hero_eyebrow">Software Engineer · Tokyo, Japan</div>
+    <h1>Nyein Chan Lwin<span class="jp">ニェイン チャン ルィン</span></h1>
+    <p class="role" data-i="hero_role"></p>
+    <div class="meta" id="meta"></div>
+    <div class="links">
+      <a class="btn primary" href="mailto:your-email@example.com" data-i="btn_email">Email me</a>
+      <a class="btn ghost" href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/your-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">01</span><h2 class="sec-title" data-i="sec_about">About</h2><span class="sec-line"></span>
+      </div>
+      <div class="about-grid">
+        <p class="lead reveal" id="about_lead"></p>
+        <div class="card reveal">
+          <h3 data-i="strengths_h">Strengths</h3>
+          <div id="strengths"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">02</span><h2 class="sec-title" data-i="sec_skills">Skills</h2><span class="sec-line"></span>
+      </div>
+      <div class="skill-cols" id="skills_cols"></div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">03</span><h2 class="sec-title" data-i="sec_work">Experience</h2><span class="sec-line"></span>
+      </div>
+      <div class="tl" id="timeline"></div>
+    </div>
+  </section>
+
+  <section id="goal">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-num">04</span><h2 class="sec-title" data-i="sec_goal">Goal</h2><span class="sec-line"></span>
+      </div>
+      <div class="goal reveal"><p class="q" id="goal_text"></p></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap foot">
+    <div class="copy">© <span id="yr"></span> Nyein Chan Lwin</div>
+    <div class="ft-links">
+      <a href="mailto:your-email@example.com">Email</a>
+      <a href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/your-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============ CONTENT (edit text here) ============ */
+const T = {
+  en:{
+    nav_about:"About", nav_skills:"Skills", nav_work:"Experience", nav_contact:"Contact",
+    hero_eyebrow:"Software Engineer · Tokyo, Japan",
+    hero_role:'Full-stack engineer with <span class="hl">6+ years</span> building web systems across e-commerce, insurance, HR and enterprise workflow — from Myanmar offshore teams to on-site delivery in Japan.',
+    btn_email:"Email me",
+    sec_about:"About", sec_skills:"Skills", sec_work:"Experience", sec_goal:"Goal",
+    strengths_h:"Strengths",
+    about_lead:'I build and maintain production web systems end-to-end — backend APIs, frontend UIs, databases and testing. My career began in 2019 with offshore development for Japanese clients, and since <span class="hl">2022 I have worked on-site in Japan</span>. I pick up unfamiliar languages and frameworks quickly and care about reliable, well-communicated delivery.',
+    goal_text:'Build on my experience to grow into a <span class="hl">project leader</span> in Japan\u2019s IT industry — and one day found my own software development company in Myanmar.',
+    meta:[["Experience","6+ years"],["Japanese","JLPT N2"],["Degree","B.S. Computer Science"],["Based in","Tokyo, Japan"]],
+    strengths:["Self-learns new languages & frameworks fast","Strong sense of responsibility","Hou-Ren-Sou (報連相) communication","Reliable team player"],
+    skillGroups:[
+      {h:"Languages",items:[["Java","2y 6m",3],["JavaScript","1y 6m",3],["TypeScript","2m",2],["HTML / CSS","2y",3],["PHP","—",2]]},
+      {h:"Frameworks & Libraries",items:[["Spring / Spring Boot","1y 7m",3],["React","1y 2m",3],["Ruby on Rails","1y",3],["Node.js","5m",2],["Bootstrap / jQuery","2y",3]]},
+      {h:"Databases",items:[["MySQL","2y 5m",3],["Oracle","1y 5m",3],["PostgreSQL","5m",2]]},
+      {h:"Infra & Tools",items:[["Linux","1y 6m",3],["AWS","2m",2],["Docker","—",2],["Git / GitHub","1y",3],["ServiceNow / Jira","6m",2]]}
+    ]
+  },
+  ja:{
+    nav_about:"自己紹介", nav_skills:"スキル", nav_work:"経歴", nav_contact:"連絡先",
+    hero_eyebrow:"ソフトウェアエンジニア · 東京",
+    hero_role:'<span class="hl">経験6年以上</span>のフルスタックエンジニア。EC・保険・人材・社内業務ワークフローなど幅広い領域のWebシステムを、ミャンマーのオフショアから日本国内の常駐まで担当してきました。',
+    btn_email:"メールする",
+    sec_about:"自己紹介", sec_skills:"スキル", sec_work:"業務経歴", sec_goal:"目標",
+    strengths_h:"強み",
+    about_lead:'バックエンドAPI・フロントエンド・データベース・テストまで、本番Webシステムを一貫して開発・保守しています。2019年に日本向けオフショア開発からキャリアを始め、<span class="hl">2022年から日本国内で勤務</span>しています。未経験の言語やフレームワークも素早く習得し、確実で報連相の行き届いた開発を心がけています。',
+    goal_text:'これまでの経験を活かし、日本のIT業界で<span class="hl">プロジェクトリーダー</span>を目指す。そしていつかミャンマーで自分のIT開発会社を設立したい。',
+    meta:[["経験","6年以上"],["日本語","JLPT N2"],["学歴","コンピューターサイエンス学士"],["拠点","東京"]],
+    strengths:["未経験の言語・FWを自習で習得","強い責任感","報・連・相を徹底","信頼されるチームワーク"],
+    skillGroups:[
+      {h:"言語",items:[["Java","2年6ヶ月",3],["JavaScript","1年6ヶ月",3],["TypeScript","2ヶ月",2],["HTML / CSS","2年",3],["PHP","—",2]]},
+      {h:"フレームワーク・ライブラリ",items:[["Spring / Spring Boot","1年7ヶ月",3],["React","1年2ヶ月",3],["Ruby on Rails","1年",3],["Node.js","5ヶ月",2],["Bootstrap / jQuery","2年",3]]},
+      {h:"データベース",items:[["MySQL","2年5ヶ月",3],["Oracle","1年5ヶ月",3],["PostgreSQL","5ヶ月",2]]},
+      {h:"インフラ・ツール",items:[["Linux","1年6ヶ月",3],["AWS","2ヶ月",2],["Docker","—",2],["Git / GitHub","1年",3],["ServiceNow / Jira","6ヶ月",2]]}
+    ]
+  }
+};
+
+/* ============ PROJECTS (newest first) ============ */
+const PROJECTS = [
+  {when:"2024 – Now / 現在", titleEn:"Accounting Workflow System — Production & UAT setup", titleJa:"経理業務依頼システム（本番・UAT環境構築）",
+    descEn:"Workflow processing (apply / approve / return) split by task type; building and supporting the production UAT environment.",
+    descJa:"業務種別ごとに申請・承認・差戻しのワークフローを処理。本番UAT環境の構築・対応を担当。",
+    tags:["Java","Intra-mart","JavaScript","MyBatis","Oracle"]},
+  {when:"2024", titleEn:"New Product Registration System", titleJa:"新種商品システム",
+    descEn:"Product registration with automated report emails and multi-department approval workflows. Unit & integration testing.",
+    descJa:"新種商品の登録・確定で関連部署へ報告メール送信、承認ワークフローを実施。単体・結合テスト担当。",
+    tags:["Java","Intra-mart","JavaScript","MyBatis","Oracle"]},
+  {when:"2023", titleEn:"Takumi (OEM) — Warranty Web Application", titleJa:"Takumi（OEM）保証サービス申込サイト",
+    descEn:"Management site and warranty-service web application. Text fixes and deployment of the project on AWS.",
+    descJa:"管理サイトと保証サービスWeb申込みサイト。文言修正、AWSへのデプロイを担当。",
+    tags:["React","TypeScript","AWS"]},
+  {when:"2023", titleEn:"Tanium / ServiceNow IT Operations", titleJa:"Tanium運用",
+    descEn:"Investigated TaniumClient deployment issues, handled inquiries, and registered new ServiceNow servers.",
+    descJa:"TaniumClient導入課題の調査・問い合わせ対応、ServiceNowサーバーの新規登録受付を担当。",
+    tags:["Linux","ServiceNow","Tanium","Jira"]},
+  {when:"2023", titleEn:"E-Learning Platform (K–12)", titleJa:"eラーニングサイト（小中高）",
+    descEn:"E-learning system for students and teachers: curriculum & student management, grades, and a handwriting feature. Tech research & development.",
+    descJa:"小中高生と先生向けのeラーニング。カリキュラム・生徒情報・成績管理、手書き機能。技術調査と製造を担当。",
+    tags:["PHP 7.2","SmartFW","JavaScript","MySQL","Docker"]},
+  {when:"2023", titleEn:"Database Migration (Phase 1 → 2)", titleJa:"DB移行（Phase1→Phase2）",
+    descEn:"Analyzed tables and fields for migration; created table mappings and researched Salesforce → MySQL migration.",
+    descJa:"移行のための項目・テーブル分析、テーブルマッピング作成、Salesforce→MySQL移行の調査を担当。",
+    tags:["MySQL Workbench","Salesforce"]},
+  {when:"2022 – 2023", titleEn:"Life-Insurance System — API development", titleJa:"生命保険システム（API開発）",
+    descEn:"Diabetes-insurance application, registration & payment changes, claims and contract management. API development and integration testing.",
+    descJa:"糖尿病保険の申込・登録/支払情報変更・保険金請求・契約管理。API開発と結合テストを担当。",
+    tags:["Java 17","Spring Boot","Docker","MySQL","Eclipse"]},
+  {when:"2022", titleEn:"Short-Term Insurance System", titleJa:"少額短期保険システム",
+    descEn:"Cancer-insurance product info, application and sales. Agent-portal UI adjustments and integration-test review.",
+    descJa:"がん保険の商品説明・申込・販売。代理店ポータル画面のデザイン調整、結合テストのレビューを担当。",
+    tags:["Rust","PHP","MySQL"]},
+  {when:"2021 – 2022", titleEn:"Smart Management System for Foreign Workers", titleJa:"外国人向けスマート管理システム",
+    descEn:"Managing foreign workers from recruitment to labor management. Prototyping, workflow search/delete, unit and integration/system testing.",
+    descJa:"外国人材の採用から労務管理まで。プロトタイプ作成、ワークフロー検索・削除、単体・結合/総合テストを担当。",
+    tags:["Ruby on Rails","ReactJS","MySQL"]},
+  {when:"2021", titleEn:"General Matching Site", titleJa:"汎用マッチングサイト",
+    descEn:"Matching consultees with advisors via questions and seminars. Development and unit testing.",
+    descJa:"相談者とアドバイザーを質問・セミナーでマッチング。開発と単体テストを担当。",
+    tags:["Java","Wicket","MySQL"]},
+  {when:"2021", titleEn:"Stenography / Transcription System", titleJa:"速記録作成システム",
+    descEn:"Transcribed web-meeting audio into text and recorded both. Bug fixing plus a credit-payment feature via a payment API. Dev, unit & system testing.",
+    descJa:"WEB会議の会話を文字起こしし、テキストと音声を記録。不具合対応とクレジット決済機能の追加開発（決済API）。開発・単体・システムテスト。",
+    tags:["Node.js","PostgreSQL"]},
+  {when:"2021", titleEn:"Job-Matching Site", titleJa:"求人/求職サイト",
+    descEn:"Matching service between employers and job seekers. Development and unit testing.",
+    descJa:"求人企業と求職者のマッチングサービス。開発と単体テストを担当。",
+    tags:["Java","Wicket","MySQL"]},
+  {when:"2020", titleEn:"EC Site for Pharmacies", titleJa:"薬局向けECサイト",
+    descEn:"E-commerce site used by pharmacies. Development and unit testing.",
+    descJa:"薬局が使用するECサイト。開発と単体テストを担当。",
+    tags:["Java","Spring","Oracle"]},
+  {when:"2019 – 2020", titleEn:"Sales-Management System (Egg Industry EDI)", titleJa:"大手鶏卵企業向け販売管理システム",
+    descEn:"EDI system for a major egg company selling to wholesalers. Development and unit-test spec creation & execution.",
+    descJa:"大手鶏卵企業の卸先向けEDIを開発。開発と単体テスト仕様書の作成・実施を担当。",
+    tags:["Java","Spring","Nexacro","Oracle"]},
+  {when:"2019", titleEn:"Employee Information Management System", titleJa:"社員情報管理システム",
+    descEn:"Register, update and delete employee records. Development and unit testing.",
+    descJa:"社員の基本情報の登録・更新・削除。開発と単体テストを担当。",
+    tags:["Java","Spring","Bootstrap","JavaScript","MySQL"]},
+  {when:"2019", titleEn:"CD/DVD Sales Management (EC Site)", titleJa:"CD/DVD販売管理システム（ECサイト）",
+    descEn:"Online CD/DVD sales and management system. Development.",
+    descJa:"CD/DVDをオンラインで販売・管理するシステム。開発を担当。",
+    tags:["J2EE","MySQL"]},
+  {when:"2019", titleEn:"POS Management System", titleJa:"POS管理システム",
+    descEn:"System to manage point-of-sale across multiple stores. Development.",
+    descJa:"多店舗のPOSを管理するシステム。開発を担当。",
+    tags:["J2EE","MySQL"]}
+];
+
+/* ============ RENDER ============ */
+let lang = "en";
+const $ = s => document.querySelector(s);
+
+function bars(level){return level;} // 1..5
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  // static i18n nodes
+  document.querySelectorAll("[data-i]").forEach(el=>{
+    const k = el.getAttribute("data-i"); if(t[k]!==undefined) el.innerHTML = t[k];
+  });
+  $("#about_lead").innerHTML = t.about_lead;
+  $("#goal_text").innerHTML = t.goal_text;
+  $("#langtog").textContent = lang==="en" ? "日本語" : "EN";
+
+  // meta chips
+  $("#meta").innerHTML = t.meta.map(m=>`<span class="chip"><b>${m[1]}</b> ${m[0]}</span>`).join("");
+
+  // strengths
+  $("#strengths").innerHTML = t.strengths.map(s=>`<div class="strength"><span>▹</span>${s}</div>`).join("");
+
+  // skills
+  $("#skills_cols").innerHTML = t.skillGroups.map(g=>`
+    <div class="skill-group reveal">
+      <h4>${g.h}</h4>
+      ${g.items.map(it=>`
+        <div class="srow">
+          <div class="top"><span class="nm">${it[0]}</span><span class="yr">${it[1]}</span></div>
+          <div class="bar"><i data-w="${(bars(it[2])/5*100).toFixed(0)}"></i></div>
+        </div>`).join("")}
+    </div>`).join("");
+
+  // timeline
+  $("#timeline").innerHTML = PROJECTS.map(p=>`
+    <div class="item reveal">
+      <div class="when">${p.when}</div>
+      <h3>${lang==="en"?p.titleEn:p.titleJa}</h3>
+      <p>${lang==="en"?p.descEn:p.descJa}</p>
+      <div class="tags">${p.tags.map(tg=>`<span class="tag">${tg}</span>`).join("")}</div>
+    </div>`).join("");
+
+  initReveal();
+}
+
+/* scroll reveal + bar fill */
+let io;
+function initReveal(){
+  if(io) io.disconnect();
+  io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add("in");
+        e.target.querySelectorAll(".bar i").forEach(b=>{b.style.width=b.dataset.w+"%";});
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+}
+
+$("#langtog").addEventListener("click",()=>{lang = lang==="en"?"ja":"en"; render();});
+$("#yr").textContent = new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
